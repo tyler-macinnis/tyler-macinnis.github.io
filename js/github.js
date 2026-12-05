@@ -38,17 +38,7 @@
         Jupyter: "#DA5B0B",
     };
 
-    function esc(s) {
-        const d = document.createElement("div");
-        d.textContent = s == null ? "" : String(s);
-        return d.innerHTML;
-    }
-
-    function el(html) {
-        const t = document.createElement("template");
-        t.innerHTML = html.trim();
-        return t.content.firstElementChild;
-    }
+    const { esc, el } = window; // from render.js
 
     function relTime(iso) {
         const s = (Date.now() - new Date(iso).getTime()) / 1000;
@@ -117,10 +107,8 @@
         const repo = ev.repo ? ev.repo.name.replace(USER + "/", "") : "";
         const p = ev.payload || {};
         switch (ev.type) {
-            case "PushEvent": {
-                const n = (p.commits || []).length || 1;
-                return `pushed ${n} commit${n === 1 ? "" : "s"} to ${repo}`;
-            }
+            case "PushEvent": // the public events API no longer includes commit counts
+                return `pushed to ${repo}`;
             case "CreateEvent":
                 return p.ref_type === "repository"
                     ? `created repository ${repo}`
