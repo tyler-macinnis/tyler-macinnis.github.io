@@ -122,7 +122,11 @@
     const root = document.documentElement;
     const themeBtn = document.getElementById("theme-toggle");
 
-    const savedTheme = localStorage.getItem("theme");
+    // localStorage throws when cookies are blocked; a crash here would leave .reveal sections invisible.
+    let savedTheme = null;
+    try {
+        savedTheme = localStorage.getItem("theme");
+    } catch (_) { /* storage blocked — use default */ }
     if (savedTheme === "light" || savedTheme === "dark") {
         root.dataset.theme = savedTheme;
     }
@@ -131,7 +135,9 @@
         themeBtn.addEventListener("click", () => {
             const next = root.dataset.theme === "dark" ? "light" : "dark";
             root.dataset.theme = next;
-            localStorage.setItem("theme", next);
+            try {
+                localStorage.setItem("theme", next);
+            } catch (_) { /* storage blocked — theme lasts this visit only */ }
         });
     }
 
