@@ -23,7 +23,7 @@ with vanilla HTML, CSS, and JavaScript. No frameworks, no build step, zero depen
 
 ## Features
 
-- **Boot sequence intro** — a kernel-style boot log plays on first visit (skippable, once per session)
+- **Boot sequence intro** — a kernel-style boot log plays on every page load (skippable, replayable from the footer)
 - **Interactive terminal** — a fake shell with command history, tab completion, and a few
   undocumented easter eggs (`help` to start, `sudo` at your own risk)
 - **Circuit-trace hero canvas** — particle network rendered with orthogonal PCB-style traces
