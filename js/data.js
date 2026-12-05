@@ -12,14 +12,12 @@
 const SITE_DATA = {
     /* ---------- Identity (hero + nav + meta) ---------- */
     name: "Tyler MacInnis",
-    username: "tyler@macinnis", // shown in nav + terminal prompt
     email: "thmac2017@gmail.com",
 
     // GitHub username — used to pull live repos + activity onto the page.
     githubUsername: "tyler-macinnis",
 
-    // Phrases the hero typewriter cycles through (first one shows
-    // if the visitor prefers reduced motion).
+    // Phrases the hero typewriter cycles through.
     typewriterPhrases: [
         "Embedded Software Engineer",
         "Reverse Engineering Enthusiast",
@@ -28,7 +26,8 @@ const SITE_DATA = {
         "C/C++ Developer",
     ],
 
-    /* ---------- Social links ---------- */
+    /* ---------- Social links (hero icons + contact card) ----------
+       Hero icons exist for GitHub, LinkedIn, Instagram; other labels show as text. */
     socials: [
         { label: "GitHub", url: "https://github.com/tyler-macinnis" },
         { label: "LinkedIn", url: "https://www.linkedin.com/in/tyler-macinnis-compsci/" },

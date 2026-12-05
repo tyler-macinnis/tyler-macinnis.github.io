@@ -80,16 +80,19 @@
             ? navigator.hardwareConcurrency + " logical cores"
             : "unavailable";
         const display = `${screenInfo()} @${window.devicePixelRatio || 1}x`;
+        // Facts are display strings like '"X"' or '["a", "b"]'; strip the code punctuation.
+        const fact = (key) =>
+            (D.about.facts.find((f) => f.key === key) || { value: "" }).value.replace(/[[\]"]/g, "");
 
         const [battery, storage] = await Promise.all([batteryLine(), storageLine()]);
 
         const rows = [
             ["OS", "TylerOS 1.0 LTS (bare metal)"],
-            ["Host", "Atlas Copco (BeaconMedaes)"],
+            ["Host", fact("employer")],
             ["Kernel", "embedded-6.1.0-rt"],
             ["Shell", "resume-sh"],
             ["Languages", langs.join(", ")],
-            ["Interests", "reverse engineering, AI/ML"],
+            ["Interests", fact("interests")],
             ["", ""],
             ["Time", now.toLocaleTimeString() + " (" + tz + ")"],
             ["Uptime", fmtUptime(performance.now()) + " (this page)"],
@@ -231,7 +234,7 @@
 
     function linkify(s) {
         return s.replace(
-            /(https?:\/\/[^\s|]+)/g,
+            /(https?:\/\/[^\s|"<]+)/g, // stop at quotes so a URL can't break out of href
             '<a href="$1" target="_blank" rel="noopener">$1</a>'
         );
     }

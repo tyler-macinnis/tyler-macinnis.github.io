@@ -21,6 +21,18 @@
         return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#2ee6a8";
     }
 
+    // Re-read the accent only when the theme changes, not every frame.
+    let rgbTheme = null;
+    let rgb = [0, 0, 0];
+    function accentRgb() {
+        const theme = document.documentElement.dataset.theme;
+        if (theme !== rgbTheme) {
+            rgbTheme = theme;
+            rgb = hexToRgb(accent());
+        }
+        return rgb;
+    }
+
     function hexToRgb(hex) {
         const h = hex.replace("#", "");
         const v = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
@@ -30,6 +42,8 @@
 
     function resize() {
         const rect = canvas.parentElement.getBoundingClientRect();
+        // Mobile browsers fire resize when the address bar slides; the hero (100svh) stays put.
+        if (rect.width === width && rect.height === height) return;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         width = rect.width;
         height = rect.height;
@@ -52,7 +66,7 @@
 
     function step() {
         ctx.clearRect(0, 0, width, height);
-        const [cr, cg, cb] = hexToRgb(accent());
+        const [cr, cg, cb] = accentRgb();
 
         for (const p of particles) {
             p.x += p.vx;
@@ -107,13 +121,18 @@
 
     // Pause when hero is off-screen
     const hero = document.getElementById("hero");
+    let heroVisible = false;
     new IntersectionObserver(
-        (entries) => entries.forEach((e) => (e.isIntersecting ? start() : stop())),
+        (entries) =>
+            entries.forEach((e) => {
+                heroVisible = e.isIntersecting;
+                heroVisible ? start() : stop();
+            }),
         { threshold: 0 }
     ).observe(hero);
 
     document.addEventListener("visibilitychange", () => {
         if (document.hidden) stop();
-        else start();
+        else if (heroVisible) start();
     });
 })();
