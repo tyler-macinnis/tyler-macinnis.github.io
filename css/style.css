@@ -8,8 +8,8 @@
     --font-sans: "Inter", system-ui, -apple-system, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
 
-    --bg: #0a0e14;
-    --bg-alt: #0e1420;
+    --bg: #151b26;
+    --bg-alt: #1b2331;
     --surface: rgba(255, 255, 255, 0.04);
     --surface-strong: rgba(255, 255, 255, 0.07);
     --border: rgba(140, 255, 210, 0.12);
@@ -27,7 +27,7 @@
     --nav-h: 64px;
     --max-w: 1080px;
 
-    --shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+    --shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
 
     /* soft deceleration, shared by reveals and nav feedback */
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
