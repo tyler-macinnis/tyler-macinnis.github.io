@@ -103,47 +103,98 @@
 
     /* ---------- Activity ---------- */
 
-    function describeEvent(ev) {
-        const repo = ev.repo ? ev.repo.name.replace(USER + "/", "") : "";
+    const plural = (n, one, many) => n + " " + (n === 1 ? one : many || one + "s");
+
+    // Countable kinds, in display order. Any other kind is shown as literal text.
+    const KINDS = {
+        merged: (n) => "merged " + plural(n, "pull request"),
+        opened: (n) => "opened " + plural(n, "pull request"),
+        reviewed: (n) => "reviewed " + plural(n, "pull request"),
+        push: (n) => plural(n, "push", "pushes"),
+        issue: (n) => "opened " + plural(n, "issue"),
+        comment: (n) => plural(n, "comment"),
+        star: (n) => "starred " + plural(n, "repository", "repositories"),
+    };
+
+    const isMerged = (p) =>
+        p.action === "merged" || (p.action === "closed" && p.pull_request && p.pull_request.merged);
+
+    // Returns the kind of an event, or null for noise (branch churn, PR bookkeeping).
+    function kindOf(ev, mergedPRs) {
         const p = ev.payload || {};
         switch (ev.type) {
-            case "PushEvent": // the public events API no longer includes commit counts
-                return `pushed to ${repo}`;
-            case "CreateEvent":
-                return p.ref_type === "repository"
-                    ? `created repository ${repo}`
-                    : `created ${p.ref_type} ${p.ref || ""} in ${repo}`;
-            case "DeleteEvent":
-                return `deleted ${p.ref_type} ${p.ref || ""} in ${repo}`;
-            case "WatchEvent":
-                return `starred ${ev.repo.name}`;
-            case "ForkEvent":
-                return `forked ${ev.repo.name}`;
+            case "PushEvent":
+                return "push";
             case "PullRequestEvent":
-                return `${p.action} PR #${p.number} in ${repo}`;
+                if (isMerged(p)) return "merged";
+                // An opened PR that was merged later is already counted as merged.
+                return p.action === "opened" && !mergedPRs.has(ev.repo.name + "#" + p.number)
+                    ? "opened"
+                    : null;
             case "PullRequestReviewEvent":
-                return `reviewed a PR in ${repo}`;
+                return "reviewed";
             case "IssuesEvent":
-                return `${p.action} issue #${p.issue && p.issue.number} in ${repo}`;
+                return p.action === "opened" ? "issue" : null;
             case "IssueCommentEvent":
-                return `commented on ${repo}#${p.issue && p.issue.number}`;
+                return "comment";
+            case "WatchEvent":
+                return "star";
+            case "CreateEvent":
+                return p.ref_type === "repository" ? "created the repository" : null;
+            case "ForkEvent":
+                return "forked";
             case "ReleaseEvent":
-                return `released ${p.release && p.release.tag_name} of ${repo}`;
+                return "released " + ((p.release && p.release.tag_name) || "a new version");
             case "PublicEvent":
-                return `open-sourced ${repo}`;
+                return "open-sourced";
             default:
                 return null;
         }
     }
 
-    function renderActivity(events) {
-        const items = [];
-        for (const ev of events) {
-            const text = describeEvent(ev);
-            if (!text) continue;
-            items.push({ text, when: ev.created_at, url: "https://github.com/" + ev.repo.name });
-            if (items.length >= MAX_EVENTS) break;
+    // One line per repository per day, instead of one line per raw event.
+    function groupEvents(events) {
+        const sorted = events
+            .filter((ev) => ev.repo)
+            .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+        const mergedPRs = new Set(
+            sorted
+                .filter((ev) => ev.type === "PullRequestEvent" && isMerged(ev.payload || {}))
+                .map((ev) => ev.repo.name + "#" + ev.payload.number)
+        );
+
+        const groups = new Map(); // insertion order = newest first
+        for (const ev of sorted) {
+            const kind = kindOf(ev, mergedPRs);
+            if (!kind) continue;
+            const star = kind === "star"; // stars span many repos, so they share one line per day
+            const label = star ? "" : ev.repo.name.replace(USER + "/", "");
+            const key = label + "|" + new Date(ev.created_at).toDateString();
+            if (!groups.has(key)) {
+                groups.set(key, {
+                    label,
+                    when: ev.created_at,
+                    url: star
+                        ? `https://github.com/${USER}?tab=stars`
+                        : "https://github.com/" + ev.repo.name,
+                    counts: new Map(),
+                });
+            }
+            const counts = groups.get(key).counts;
+            counts.set(kind, (counts.get(kind) || 0) + 1);
         }
+
+        return [...groups.values()].slice(0, MAX_EVENTS).map((g) => {
+            const parts = [
+                ...Object.keys(KINDS).filter((k) => g.counts.has(k)).map((k) => KINDS[k](g.counts.get(k))),
+                ...[...g.counts.keys()].filter((k) => !KINDS[k]),
+            ];
+            return { text: (g.label ? g.label + ": " : "") + parts.join(", "), when: g.when, url: g.url };
+        });
+    }
+
+    function renderActivity(events) {
+        const items = groupEvents(events);
 
         activityList.innerHTML = "";
         items.forEach((it) => {
@@ -165,7 +216,7 @@
 
     Promise.all([
         fetchJSON(`https://api.github.com/users/${USER}/repos?sort=pushed&per_page=100`),
-        fetchJSON(`https://api.github.com/users/${USER}/events/public?per_page=30`),
+        fetchJSON(`https://api.github.com/users/${USER}/events/public?per_page=100`),
     ])
         .then(([repos, events]) => {
             const topRepos = renderRepos(repos);

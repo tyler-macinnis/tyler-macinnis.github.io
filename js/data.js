@@ -118,13 +118,24 @@ const SITE_DATA = {
     projects: [
         {
             title: "Time Capsule",
-            tags: "Python · SQLite · GitHub Actions",
+            tags: "Python · Flet · SQLite · Ollama",
             icon: "code",
             description:
-                "Built a desktop application for tracking important dates and milestones, with photo management, timeline views, and CSV import/export. Uses persistent SQLite storage, a per-user Windows installer, and update checks against GitHub releases. Unit tests and automated build/release workflows validate versions and changelogs before publishing executable and installer packages.",
+                "A Windows desktop memory journal: a photo-rich timeline of events with a gallery, a stats dashboard, and an \"On This Day\" greeting at launch. \"Ask your memories\" answers questions like \"When did we go to the beach?\" using a local model, citing the memories each answer came from, so nothing leaves the computer. Data lives in a per-user SQLite database with one-file backup and restore, and a no-admin installer checks GitHub releases for updates. Unit tests and automated release workflows run on every change.",
             link: {
                 label: "tyler-macinnis/time-capsule",
                 url: "https://github.com/tyler-macinnis/time-capsule",
+            },
+        },
+        {
+            title: "Minimal App Killer",
+            tags: "C++ · Windows · GitHub Actions",
+            icon: "chip",
+            description:
+                "A tiny native Windows tray app: pick the apps you never want running, and it closes them the moment they start. Ships as a single executable with no dependencies, with per-app toggles, pause and resume, and run on startup. GitHub Actions builds and publishes the portable executable and installer for each tagged release.",
+            link: {
+                label: "tyler-macinnis/MinimalAppKiller",
+                url: "https://github.com/tyler-macinnis/MinimalAppKiller",
             },
         },
         {
