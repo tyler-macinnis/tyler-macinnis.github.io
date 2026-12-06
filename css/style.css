@@ -34,18 +34,20 @@
 }
 
 html[data-theme="light"] {
-    --bg: #f3f6fa;
-    --bg-alt: #e8edf4;
-    --surface: rgba(255, 255, 255, 0.65);
-    --surface-strong: rgba(255, 255, 255, 0.85);
-    --border: rgba(10, 120, 90, 0.18);
-    --text: #2a3242;
-    --text-dim: #5d6878;
-    --heading: #101724;
-    --accent: #0a9e6e;
-    --accent-2: #0a7ec2;
-    --accent-glow: rgba(10, 158, 110, 0.25);
-    --shadow: 0 10px 40px rgba(30, 45, 70, 0.15);
+    /* Muted slate rather than near-white: easier on the eyes, and the
+       glass cards read as a soft lift instead of bright white panels. */
+    --bg: #d5dbe3;
+    --bg-alt: #c9d0da;
+    --surface: rgba(255, 255, 255, 0.38);
+    --surface-strong: rgba(255, 255, 255, 0.55);
+    --border: rgba(10, 90, 70, 0.22);
+    --text: #232b39;
+    --text-dim: #4a5566;
+    --heading: #0c121c;
+    --accent: #06694a;
+    --accent-2: #075f96;
+    --accent-glow: rgba(6, 105, 74, 0.25);
+    --shadow: 0 10px 40px rgba(30, 45, 70, 0.14);
 }
 
 /* ---------- Base ---------- */
@@ -655,6 +657,10 @@ html[data-theme="light"] .icon-sun {
 
 #term-output .t-err {
     color: #ff6b6b;
+}
+
+html[data-theme="light"] #term-output .t-err {
+    color: #b3261e;
 }
 
 #term-output a {
