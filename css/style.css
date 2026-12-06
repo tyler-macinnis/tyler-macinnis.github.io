@@ -28,6 +28,9 @@
     --max-w: 1080px;
 
     --shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+
+    /* soft deceleration, shared by reveals and nav feedback */
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html[data-theme="light"] {
@@ -114,6 +117,11 @@ code {
 img {
     max-width: 100%;
     display: block;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
 ::selection {
@@ -231,11 +239,49 @@ img {
     font-family: var(--font-mono);
     font-size: 0.85rem;
     color: var(--text);
+    transition: color 0.2s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a[aria-current] {
     color: var(--accent);
     text-decoration: none;
+}
+
+/* Desktop only: underline grows under the current section's link. */
+@media (min-width: 821px) {
+    .nav-links a {
+        padding-bottom: 4px;
+        background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 0 1px;
+        transition: color 0.2s ease, background-size 0.35s var(--ease);
+    }
+
+    .nav-links a[aria-current] {
+        background-size: 100% 1px;
+    }
+}
+
+/* Scroll progress along the bottom edge of the nav; absent where unsupported. */
+@supports (animation-timeline: scroll()) {
+    .nav::after {
+        content: "";
+        position: absolute;
+        left: var(--radius);
+        right: var(--radius);
+        bottom: -1px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        transform-origin: left;
+        animation: scroll-progress linear both;
+        animation-timeline: scroll(root);
+        pointer-events: none;
+    }
+}
+
+@keyframes scroll-progress {
+    from {
+        transform: scaleX(0);
+    }
 }
 
 #theme-toggle {
@@ -248,6 +294,7 @@ img {
     background: var(--surface);
     color: var(--text);
     cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 #theme-toggle:hover {
@@ -450,15 +497,22 @@ html[data-theme="light"] .icon-sun {
 }
 
 /* ---------- Reveal animation ---------- */
+/* An animation, not a transition: the cards' own hover transitions
+   would otherwise override it and make them pop in. */
 .reveal {
     opacity: 0;
-    transform: translateY(26px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
 .reveal.visible {
     opacity: 1;
-    transform: none;
+    animation: reveal-in 0.7s var(--ease) backwards;
+}
+
+@keyframes reveal-in {
+    from {
+        opacity: 0;
+        transform: translateY(26px);
+    }
 }
 
 /* ---------- About ---------- */
@@ -1245,10 +1299,10 @@ button {
         scroll-behavior: auto;
     }
 
-    .reveal {
+    .reveal,
+    .reveal.visible {
         opacity: 1;
-        transform: none;
-        transition: none;
+        animation: none;
     }
 
     .scroll-hint {
