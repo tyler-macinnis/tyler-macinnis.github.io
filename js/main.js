@@ -134,7 +134,10 @@
     if (themeBtn) {
         themeBtn.addEventListener("click", () => {
             const next = root.dataset.theme === "dark" ? "light" : "dark";
-            root.dataset.theme = next;
+            const apply = () => { root.dataset.theme = next; };
+            // Cross-fade where supported; instant otherwise.
+            if (document.startViewTransition && !reduceMotion) document.startViewTransition(apply);
+            else apply();
             try {
                 localStorage.setItem("theme", next);
             } catch (_) { /* storage blocked — theme lasts this visit only */ }
@@ -172,8 +175,10 @@
     } else {
         const io = new IntersectionObserver(
             (entries) => {
+                let i = 0; // stagger elements that enter together (e.g. a row of cards)
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
+                        entry.target.style.animationDelay = i++ * 70 + "ms";
                         entry.target.classList.add("visible");
                         io.unobserve(entry.target);
                     }
@@ -183,6 +188,24 @@
         );
         revealEls.forEach((el) => io.observe(el));
     }
+
+    /* ---------- Active nav link ---------- */
+    // The section crossing a line 40% down the viewport is the current one.
+    // shortcut: on very tall screens the last section may never reach the line; add a bottom-of-page check if that shows up.
+    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    const spy = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                navLinks.forEach((a) => {
+                    if (a.hash === "#" + entry.target.id) a.setAttribute("aria-current", "location");
+                    else a.removeAttribute("aria-current");
+                });
+            });
+        },
+        { rootMargin: "-40% 0px -60% 0px" }
+    );
+    document.querySelectorAll("main > section[id]").forEach((s) => spy.observe(s));
 
     /* ---------- Footer year ---------- */
     const year = document.getElementById("year");
