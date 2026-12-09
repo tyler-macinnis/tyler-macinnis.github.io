@@ -142,8 +142,15 @@
     <!-- ===== Projects ===== -->
     <section class="section" id="projects">
       <h2 class="section-title reveal"><span class="mono section-num">04.</span> Projects</h2>
-      <div class="project-grid">
-        <!-- Populated from js/data.js -->
+      <div class="project-carousel reveal" role="region" aria-roledescription="carousel" aria-label="Projects">
+        <div class="project-track" tabindex="0">
+          <!-- Populated from js/data.js -->
+        </div>
+        <div class="carousel-nav">
+          <button class="carousel-btn" type="button" data-step="-1" aria-label="Previous project">&lsaquo;</button>
+          <div class="carousel-dots"></div>
+          <button class="carousel-btn" type="button" data-step="1" aria-label="Next project">&rsaquo;</button>
+        </div>
       </div>
 
       <div class="gh-live reveal">
