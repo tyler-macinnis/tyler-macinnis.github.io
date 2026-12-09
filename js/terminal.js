@@ -123,7 +123,7 @@
                 "",
                 "  about        who I am",
                 "  experience   work history",
-                "  projects     things I've built",
+                "  projects     things I've built (projects <n> for one)",
                 "  skills       languages, tools, strengths",
                 "  education    where I studied",
                 "  awards       recognitions",
@@ -131,7 +131,6 @@
                 "  socials      links around the web",
                 "  github       live repos + recent activity",
                 "  neofetch     system + live hardware info",
-                "  reboot       replay the boot sequence",
                 "  clear        clear the screen",
                 "",
                 "Tips: Up/Down for history, Tab to autocomplete.",
@@ -148,14 +147,19 @@
                 .map((j) => `[${pad(j.date.split("\u2014")[0].trim(), 14)}] ${j.title} \u00b7 ${j.org}`)
                 .join("\n") + "\n\nRun 'contact' if any of this sounds useful to you.",
 
-        projects: () =>
-            D.projects
-                .map((p) => {
-                    const lines = [p.title + " (" + p.tags + ")", "  " + p.description];
-                    if (p.link) lines.push("  -> " + p.link.url);
-                    return lines.join("\n");
-                })
-                .join("\n\n"),
+        // `projects` lists them (each line runs `projects <n>`); `projects <n>` shows one in full.
+        projects: (args) => {
+            if (!args.length) {
+                return D.projects
+                    .map((p, i) => ({ cmd: "projects " + (i + 1), text: i + 1 + "  " + p.title }))
+                    .concat("\nRun 'projects <number>' (or tap a line above) for details.");
+            }
+            const p = D.projects[Number(args[0]) - 1];
+            if (!p) return `projects: no project '${args[0]}' (pick 1-${D.projects.length})`;
+            return [p.title, p.tags, "", p.description]
+                .concat(p.link ? ["", "-> " + p.link.url] : [])
+                .join("\n");
+        },
 
         skills: () =>
             D.skills.map((g) => pad(g.group, 11) + ": " + g.items.join(", ")).join("\n"),
@@ -193,14 +197,6 @@
         },
 
         neofetch: () => systemInfo(),
-
-        reboot: () => {
-            if (typeof window.replayBoot === "function") {
-                setTimeout(window.replayBoot, 400);
-                return "Rebooting...";
-            }
-            return "reboot: boot service unavailable";
-        },
 
         whoami: () => "tyler — but you probably knew that.",
 
@@ -246,6 +242,23 @@
         output.appendChild(div);
     }
 
+    // Handlers return a string, or an array of strings and { cmd, text } lines that run cmd when clicked.
+    function show(result) {
+        if (!Array.isArray(result)) return print(result);
+        result.forEach((line) => {
+            if (typeof line === "string") return print(line);
+            const div = document.createElement("div");
+            div.className = "t-line";
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "t-run";
+            btn.textContent = line.text;
+            btn.addEventListener("click", () => run(line.cmd));
+            div.append("  ", btn);
+            output.appendChild(div);
+        });
+    }
+
     function printPrompt(cmd) {
         const div = document.createElement("div");
         div.className = "t-line";
@@ -273,7 +286,8 @@
         history.push(cmd);
         histIdx = history.length;
 
-        const name = cmd.split(/\s+/)[0].toLowerCase();
+        const [first, ...args] = cmd.split(/\s+/);
+        const name = first.toLowerCase();
         const resolved = name in ALIASES ? ALIASES[name] : name;
 
         if (resolved === "clear") {
@@ -288,7 +302,7 @@
 
         const handler = COMMANDS[resolved];
         if (handler) {
-            const result = handler();
+            const result = handler(args);
             if (result && typeof result.then === "function") {
                 // Async command (e.g. neofetch querying hardware APIs)
                 result
@@ -296,7 +310,7 @@
                     .catch(() => print("resume-sh: command failed", "t-err"))
                     .finally(() => scrollToBottom());
             } else {
-                print(result);
+                show(result);
             }
         } else {
             print(`resume-sh: command not found: ${name}`, "t-err");
@@ -345,8 +359,25 @@
         }
     });
 
-    // Click anywhere in the terminal focuses the input
-    screen.addEventListener("click", () => input.focus());
+    // Click anywhere in the terminal focuses the input, except on a link or clickable line
+    // (focusing there would pop up the phone keyboard).
+    screen.addEventListener("click", (e) => {
+        if (!e.target.closest("button, a")) input.focus();
+    });
+
+    /* ---------- quick-command chips (tap to run; typing is a chore on phones) ---------- */
+
+    const chips = document.getElementById("term-chips");
+    if (chips) {
+        ["help", "about", "experience", "projects", "skills", "contact", "neofetch", "clear"].forEach((cmd) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "term-chip mono";
+            b.textContent = cmd;
+            b.addEventListener("click", () => run(cmd));
+            chips.appendChild(b);
+        });
+    }
 
     /* ---------- welcome banner ---------- */
 

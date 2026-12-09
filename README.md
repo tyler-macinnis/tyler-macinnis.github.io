@@ -23,7 +23,6 @@ with vanilla HTML, CSS, and JavaScript. No frameworks, no build step, zero depen
 
 ## Features
 
-- **Boot sequence intro** — a kernel-style boot log plays on every page load (skippable, replayable from the footer)
 - **Interactive terminal** — a fake shell with command history, tab completion, and a few
   undocumented easter eggs (`help` to start, `sudo` at your own risk)
 - **Circuit-trace hero canvas** — particle network rendered with orthogonal PCB-style traces
@@ -81,7 +80,7 @@ Then open `http://localhost:8000`.
 index.html        page skeleton (sections are filled in from data)
 js/data.js        ✏️ ALL site content — edit this to update the site
 js/render.js      builds the sections from data.js
-js/main.js        boot intro, typewriter, theme, nav, scroll reveal
+js/main.js        typewriter, theme, nav, scroll reveal
 js/terminal.js    interactive resume shell (content from data.js)
 js/particles.js   hero canvas animation
 css/style.css     design tokens + all styling
