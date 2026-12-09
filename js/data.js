@@ -139,9 +139,20 @@ const SITE_DATA = {
             },
         },
         {
+            title: "Windows Batch Toolkit",
+            tags: "Batch · PowerShell · Windows",
+            icon: "terminal",
+            description:
+                "My first program was a .bat file, and this is where I keep the batch scripts worth keeping: 80 small, single-file tools across system, network, files, dev, git, and fun. No installs and nothing to compile, just double-click. Every script opens with a header covering what it does, its usage, and its requirements, so the file itself is the documentation.",
+            link: {
+                label: "tyler-macinnis/windows-batch-toolkit",
+                url: "https://github.com/tyler-macinnis/windows-batch-toolkit",
+            },
+        },
+        {
             title: "Good Driver Incentive Program",
             tags: "AWS · Django",
-            icon: "truck", // available icons: truck, bot, chip, code
+            icon: "truck", // available icons: truck, bot, chip, code, terminal
             description:
                 "For my senior project, I was the leader for a group project creating a Truck Driver Rewards program using AWS and Django.",
             link: null, // set to { label, url } to show a link
