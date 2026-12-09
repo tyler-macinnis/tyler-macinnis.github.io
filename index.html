@@ -31,7 +31,7 @@
 
   <!-- Bump ?v= on every CSS/JS link when those files change: browsers cache them for
        10 minutes, and a new page with old scripts can leave sections blank. -->
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 
 <body>
@@ -154,6 +154,22 @@
 
       <div class="gh-live reveal">
         <h3 class="mono gh-heading">&gt; live_from_github <span class="gh-status" id="gh-status"></span></h3>
+        <div class="gh-contrib glass" id="contributions">
+          <div class="contrib-head">
+            <h3 class="mono">&gt; contributions --running-total</h3>
+            <div class="contrib-periods mono" role="group" aria-label="Time period">
+              <button type="button" data-days="0" aria-pressed="true">all</button>
+              <button type="button" data-days="365" aria-pressed="false">1y</button>
+              <button type="button" data-days="90" aria-pressed="false">90d</button>
+              <button type="button" data-days="30" aria-pressed="false">30d</button>
+            </div>
+          </div>
+          <p class="contrib-summary"><span class="contrib-total mono" id="contrib-total">…</span> <span id="contrib-range"></span></p>
+          <div class="contrib-chart" id="contrib-chart">
+            <svg role="img" aria-label="Running total of GitHub contributions" height="260"></svg>
+            <div class="contrib-tip mono" hidden></div>
+          </div>
+        </div>
         <p class="section-lead gh-lead">Pulled straight from the GitHub API — my most recently active repositories.</p>
         <div class="repo-grid" id="gh-repos"></div>
         <div class="gh-activity glass" id="gh-activity-wrap">
@@ -200,12 +216,13 @@
     <p class="mono">© <span id="year"></span> Tyler MacInnis · built from scratch with HTML, CSS &amp; JS · <a href="https://github.com/tyler-macinnis/tyler-macinnis.github.io" target="_blank" rel="noopener">view source</a></p>
   </footer>
 
-  <script src="js/data.js?v=3"></script>
-  <script src="js/render.js?v=3"></script>
-  <script src="js/github.js?v=3"></script>
-  <script src="js/particles.js?v=3"></script>
-  <script src="js/terminal.js?v=3"></script>
-  <script src="js/main.js?v=3"></script>
+  <script src="js/data.js?v=4"></script>
+  <script src="js/render.js?v=4"></script>
+  <script src="js/github.js?v=4"></script>
+  <script src="js/contrib.js?v=4"></script>
+  <script src="js/particles.js?v=4"></script>
+  <script src="js/terminal.js?v=4"></script>
+  <script src="js/main.js?v=4"></script>
 </body>
 
 </html>
