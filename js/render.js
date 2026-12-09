@@ -30,6 +30,8 @@
             '<svg class="project-icon" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>',
         code:
             '<svg class="project-icon" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>',
+        terminal:
+            '<svg class="project-icon" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3M12 15h6"/></svg>',
     };
 
     const GITHUB_SVG =
@@ -102,16 +104,16 @@
     }
 
     /* ---------- Projects ---------- */
-    const projectGrid = document.querySelector(".project-grid");
+    const projectGrid = document.querySelector(".project-track");
     if (projectGrid) {
         projectGrid.innerHTML = "";
-        D.projects.forEach((p) => {
+        D.projects.forEach((p, i) => {
             const linkHtml = p.link
                 ? `<a class="project-link mono" href="${esc(p.link.url)}" target="_blank" rel="noopener">${GITHUB_SVG} ${esc(p.link.label)}</a>`
                 : "";
             projectGrid.appendChild(
                 el(`
-        <article class="project-card glass reveal">
+        <article class="project-card glass" aria-roledescription="slide" aria-label="${i + 1} of ${D.projects.length}">
           <div class="project-top">
             ${ICONS[p.icon] || ICONS.code}
             <span class="project-tags mono">${esc(p.tags)}</span>
