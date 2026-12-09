@@ -29,16 +29,10 @@
 
   <!-- Bump ?v= on every CSS/JS link when those files change: browsers cache them for
        10 minutes, and a new page with old scripts can leave sections blank. -->
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 
 <body>
-
-  <!-- ===== Boot sequence overlay (plays on load; replayable) ===== -->
-  <div id="boot-overlay" aria-hidden="true">
-    <pre id="boot-log"></pre>
-    <p class="boot-skip">press any key or click to skip</p>
-  </div>
 
   <!-- ===== Navigation ===== -->
   <header class="nav-wrap">
@@ -131,6 +125,7 @@
           </div>
         </div>
       </div>
+      <div class="term-chips reveal" id="term-chips" role="group" aria-label="Quick commands"></div>
     </section>
 
     <!-- ===== Experience ===== -->
@@ -200,15 +195,15 @@
   </main>
 
   <footer class="footer">
-    <p class="mono">© <span id="year"></span> Tyler MacInnis · built from scratch with HTML, CSS &amp; JS · <a href="https://github.com/tyler-macinnis/tyler-macinnis.github.io" target="_blank" rel="noopener">view source</a> · <button id="boot-replay" class="mono" type="button" title="Replay the boot sequence">↻ reboot</button></p>
+    <p class="mono">© <span id="year"></span> Tyler MacInnis · built from scratch with HTML, CSS &amp; JS · <a href="https://github.com/tyler-macinnis/tyler-macinnis.github.io" target="_blank" rel="noopener">view source</a></p>
   </footer>
 
-  <script src="js/data.js?v=2"></script>
-  <script src="js/render.js?v=2"></script>
-  <script src="js/github.js?v=2"></script>
-  <script src="js/particles.js?v=2"></script>
-  <script src="js/terminal.js?v=2"></script>
-  <script src="js/main.js?v=2"></script>
+  <script src="js/data.js?v=3"></script>
+  <script src="js/render.js?v=3"></script>
+  <script src="js/github.js?v=3"></script>
+  <script src="js/particles.js?v=3"></script>
+  <script src="js/terminal.js?v=3"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 
 </html>

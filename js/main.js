@@ -1,85 +1,8 @@
-/* Main: boot sequence, typewriter, theme toggle, nav, scroll reveal */
+/* Main: typewriter, theme toggle, nav, scroll reveal */
 (function () {
     "use strict";
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    /* ---------- Boot sequence (every page load, skippable) ---------- */
-    const overlay = document.getElementById("boot-overlay");
-    const bootLog = document.getElementById("boot-log");
-
-    const BOOT_LINES = [
-        "[    0.000000] tyler-bios v2.0 — initializing...",
-        "[    0.041337] CPU: embedded engineer detected",
-        "[    0.184201] Mounting /dev/experience + /dev/skills ... ok",
-        "[    0.301712] Starting reverse-engineering + ai-curiosity ... ok",
-        "[    0.420815] Network: github.com/tyler-macinnis ... linked",
-        "[    0.487777] All systems nominal.",
-        "",
-        "Welcome to tyler-macinnis.github.io",
-    ];
-
-    // Generation counter: bumping it invalidates timers from earlier runs,
-    // so a skipped boot can be replayed immediately without interference.
-    let bootGen = 0;
-    let hideTimer = null;
-
-    function dismissBoot() {
-        if (!overlay || overlay.classList.contains("done")) return;
-        overlay.classList.add("done");
-        window.removeEventListener("keydown", dismissBoot);
-        // Timer-based hide instead of transitionend: Chrome skips transition
-        // events when durations are ~0 (e.g. reduced-motion), which would
-        // leave the overlay un-hidden and break replays.
-        clearTimeout(hideTimer);
-        hideTimer = setTimeout(() => {
-            if (overlay.classList.contains("done")) overlay.classList.add("hidden");
-        }, 600);
-    }
-
-    function playBoot() {
-        if (!overlay || !bootLog) return;
-        const gen = ++bootGen;
-        clearTimeout(hideTimer);
-        overlay.classList.remove("hidden");
-        // Force a reflow so the browser registers the display change before
-        // the opacity change — otherwise the fade-in is skipped after display:none.
-        void overlay.offsetWidth;
-        overlay.classList.remove("done");
-        bootLog.textContent = "";
-        window.addEventListener("keydown", dismissBoot);
-
-        const finish = (delay) =>
-            setTimeout(() => {
-                if (gen === bootGen) dismissBoot();
-            }, delay);
-
-        let i = 0;
-        (function nextLine() {
-            if (gen !== bootGen || overlay.classList.contains("done")) return;
-            if (i >= BOOT_LINES.length) {
-                finish(900);
-                return;
-            }
-            bootLog.textContent += BOOT_LINES[i++] + "\n";
-            setTimeout(nextLine, 90 + Math.random() * 110);
-        })();
-    }
-
-    // Expose for the terminal's `reboot` command and the replay button.
-    window.replayBoot = playBoot;
-
-    if (overlay && bootLog) {
-        overlay.addEventListener("click", dismissBoot);
-        playBoot();
-    } else if (overlay) {
-        overlay.classList.add("done", "hidden");
-    }
-
-    const replayBtn = document.getElementById("boot-replay");
-    if (replayBtn) {
-        replayBtn.addEventListener("click", playBoot);
-    }
 
     /* ---------- Typewriter ---------- */
     const tw = document.getElementById("typewriter");
