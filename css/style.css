@@ -761,10 +761,73 @@ html[data-theme="light"] #term-output .t-err {
 }
 
 /* ---------- Projects ---------- */
-.project-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+.project-carousel {
+    max-width: 868px;
+    margin: 0 auto;
+}
+
+/* One card per slide; padding leaves room for the hover lift and shadow. */
+.project-track {
+    display: flex;
     gap: 24px;
+    padding: 8px 24px 32px;
+    scroll-padding-inline: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.project-track::-webkit-scrollbar {
+    display: none;
+}
+
+.project-track > .project-card {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+}
+
+.carousel-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+}
+
+.carousel-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: none;
+    color: var(--accent);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.carousel-btn:hover {
+    border-color: var(--accent);
+}
+
+.carousel-dots {
+    display: flex;
+    gap: 14px; /* keeps 24px of target space per dot */
+}
+
+.carousel-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.carousel-dot[aria-current="true"] {
+    background: var(--accent);
 }
 
 .project-card {
