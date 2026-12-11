@@ -139,7 +139,8 @@
 
         about: () =>
             D.about.paragraphs
-                .map((p) => p.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim())
+                // DOMParser documents are inert: nothing in them loads or runs.
+                .map((p) => new DOMParser().parseFromString(p, "text/html").body.textContent.replace(/\s+/g, " ").trim())
                 .join("\n\n"),
 
         experience: () =>
