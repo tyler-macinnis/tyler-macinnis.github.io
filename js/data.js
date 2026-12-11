@@ -129,10 +129,10 @@ const SITE_DATA = {
         },
         {
             title: "Time Capsule",
-            tags: "Python · Flet · SQLite · Ollama",
+            tags: "Python · Flet · SQLite",
             icon: "code",
             description:
-                "A Windows desktop memory journal: a photo-rich timeline of events with a gallery, a stats dashboard, and an \"On This Day\" greeting at launch. \"Ask your memories\" answers questions like \"When did we go to the beach?\" using a local model, citing the memories each answer came from, so nothing leaves the computer. Data lives in a per-user SQLite database with one-file backup and restore, and a no-admin installer checks GitHub releases for updates. Unit tests and automated release workflows run on every change.",
+                "A Windows desktop memory journal: a photo-rich timeline of events with a gallery, a stats dashboard, and an \"On This Day\" greeting at launch. Data lives in a per-user SQLite database with one-file backup and restore, and a no-admin installer checks GitHub releases for updates. Unit tests and automated release workflows run on every change.",
             link: {
                 label: "tyler-macinnis/time-capsule",
                 url: "https://github.com/tyler-macinnis/time-capsule",
