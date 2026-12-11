@@ -117,6 +117,17 @@ const SITE_DATA = {
     /* ---------- Projects ---------- */
     projects: [
         {
+            title: "Manual Assistant",
+            tags: "Python · Ollama · Streamlit · RAG",
+            icon: "chip",
+            description:
+                "Ask questions about technical PDFs like datasheets, errata sheets, and manuals, and get answers only from those documents, with the document and page cited, or a plain \"I couldn't find that\" when they don't cover it. Hybrid keyword and embedding search feeds a local model through Ollama, so no document text leaves the machine, and every citation is checked against what was actually retrieved. Models were picked by a 42-question eval on STM32 documents, split into tuning and held-out sets, with the held-out results reported as they are.",
+            link: {
+                label: "tyler-macinnis/manual-assistant",
+                url: "https://github.com/tyler-macinnis/manual-assistant",
+            },
+        },
+        {
             title: "Time Capsule",
             tags: "Python · Flet · SQLite · Ollama",
             icon: "code",
@@ -156,17 +167,6 @@ const SITE_DATA = {
             description:
                 "For my senior project, I was the leader for a group project creating a Truck Driver Rewards program using AWS and Django.",
             link: null, // set to { label, url } to show a link
-        },
-        {
-            title: "ClemBot Contributor",
-            tags: "Python · Discord",
-            icon: "bot",
-            description:
-                "A Discord Bot for the Clemson Computer Science Discord Server. I began contributing to this project in September of 2020 as a way of learning Python and git. It continues to grow thanks to the efforts of Clemson Students and Alumni.",
-            link: {
-                label: "ClemsonCPSC-Discord/ClemBot",
-                url: "https://github.com/ClemsonCPSC-Discord/ClemBot",
-            },
         },
     ],
 
