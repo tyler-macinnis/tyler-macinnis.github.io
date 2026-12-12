@@ -27,18 +27,20 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..500&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
 
   <!-- Bump ?v= on every CSS/JS link when those files change: browsers cache them for
        10 minutes, and a new page with old scripts can leave sections blank. -->
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 
 <body>
 
+  <a class="skip-link" href="#top">Skip to content</a>
+
   <!-- ===== Navigation ===== -->
   <header class="nav-wrap">
-    <nav class="nav glass" aria-label="Main navigation">
+    <nav class="nav" aria-label="Main navigation">
       <a class="nav-logo" href="#top" aria-label="Home">
         <span class="prompt-char">&gt;_</span> tyler@macinnis
       </a>
@@ -54,10 +56,10 @@
         <li><a href="#contact">contact</a></li>
         <li>
           <button id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle theme">
-            <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
             </svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="12" cy="12" r="5" />
               <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
             </svg>
@@ -73,46 +75,50 @@
     <section class="hero" id="hero">
       <canvas id="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-content">
-        <p class="hero-pre mono">// hello, world</p>
         <h1 class="hero-name">Tyler MacInnis</h1>
         <p class="hero-sub mono">
-          <span class="prompt-char">$</span>
-          <span id="typewriter"></span><span class="cursor" aria-hidden="true">█</span>
+          <span class="prompt-char" aria-hidden="true">$</span>
+          <span id="typewriter" aria-hidden="true"></span><span class="cursor" aria-hidden="true">█</span>
+          <span class="sr-only" id="typewriter-text"></span>
+        </p>
+        <p class="hero-lead">
+          <!-- Populated from js/data.js -->
         </p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#terminal">Open Terminal</a>
-          <a class="btn btn-ghost" href="#experience">View Experience</a>
+          <a class="btn btn-primary" href="#terminal">Open the terminal</a>
+          <a class="btn btn-secondary" href="#experience">See my experience</a>
         </div>
         <div class="hero-socials">
           <!-- Populated from js/data.js -->
         </div>
       </div>
-      <a class="scroll-hint" href="#about" aria-label="Scroll down">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="m6 9 6 6 6-6" />
+      <button class="hero-pause" id="hero-pause" type="button" aria-label="Pause animation">
+        <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="5" width="4" height="14" rx="1" />
+          <rect x="14" y="5" width="4" height="14" rx="1" />
         </svg>
-      </a>
+        <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z" />
+        </svg>
+      </button>
     </section>
 
     <!-- ===== About ===== -->
     <section class="section" id="about">
-      <h2 class="section-title reveal"><span class="mono section-num">01.</span> About</h2>
-      <div class="about-grid reveal">
-        <div class="about-photo-wrap">
-          <img class="about-photo" src="images/profile.jpg" alt="Portrait of Tyler MacInnis" width="280" height="280" loading="lazy">
-          <div class="photo-frame" aria-hidden="true"></div>
-        </div>
-        <div class="about-text glass">
+      <h2 class="section-title">About</h2>
+      <div class="about-grid">
+        <div class="about-text">
           <!-- Populated from js/data.js -->
         </div>
+        <img class="about-photo" src="images/profile.jpg" alt="Portrait of Tyler MacInnis" width="560" height="560" loading="lazy">
       </div>
     </section>
 
     <!-- ===== Terminal ===== -->
     <section class="section" id="terminal">
-      <h2 class="section-title reveal"><span class="mono section-num">02.</span> Terminal</h2>
-      <p class="section-lead reveal">Explore this resume the way it was meant to be explored. Type <code>help</code> to get started.</p>
-      <div class="term glass reveal" id="term">
+      <h2 class="section-title">Terminal</h2>
+      <p class="section-lead">Explore this resume the way it was meant to be explored. Type <code>help</code> to get started.</p>
+      <div class="term card" id="term">
         <div class="term-titlebar">
           <span class="term-dot red"></span>
           <span class="term-dot yellow"></span>
@@ -122,17 +128,17 @@
         <div class="term-screen" id="term-screen" tabindex="0" role="region" aria-label="Interactive terminal. Type help for commands.">
           <div id="term-output"></div>
           <div class="term-input-row">
-            <span class="term-prompt mono">tyler@macinnis:~$</span>
+            <label class="term-prompt mono" for="term-input">tyler@macinnis:~$</label>
             <input id="term-input" class="mono" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command input">
           </div>
         </div>
       </div>
-      <div class="term-chips reveal" id="term-chips" role="group" aria-label="Quick commands"></div>
+      <div class="term-chips" id="term-chips" role="group" aria-label="Quick commands"></div>
     </section>
 
     <!-- ===== Experience ===== -->
     <section class="section" id="experience">
-      <h2 class="section-title reveal"><span class="mono section-num">03.</span> Experience</h2>
+      <h2 class="section-title">Experience</h2>
       <div class="timeline">
         <!-- Populated from js/data.js -->
       </div>
@@ -140,23 +146,19 @@
 
     <!-- ===== Projects ===== -->
     <section class="section" id="projects">
-      <h2 class="section-title reveal"><span class="mono section-num">04.</span> Projects</h2>
-      <div class="project-carousel reveal" role="region" aria-roledescription="carousel" aria-label="Projects">
-        <div class="project-track" tabindex="0">
-          <!-- Populated from js/data.js -->
-        </div>
-        <div class="carousel-nav">
-          <button class="carousel-btn" type="button" data-step="-1" aria-label="Previous project">&lsaquo;</button>
-          <div class="carousel-dots"></div>
-          <button class="carousel-btn" type="button" data-step="1" aria-label="Next project">&rsaquo;</button>
-        </div>
+      <h2 class="section-title">Projects</h2>
+      <div class="project-grid">
+        <!-- Populated from js/data.js -->
       </div>
 
-      <div class="gh-live reveal">
-        <h3 class="mono gh-heading">&gt; live_from_github <span class="gh-status" id="gh-status"></span></h3>
-        <div class="gh-contrib glass" id="contributions">
+      <div class="gh-live">
+        <div class="gh-head">
+          <h3 class="gh-heading">Live from GitHub</h3>
+          <span class="gh-status mono" id="gh-status"></span>
+        </div>
+        <div class="gh-contrib card" id="contributions">
           <div class="contrib-head">
-            <h3 class="mono">&gt; contributions --running-total</h3>
+            <h3 class="mono"><span class="prompt-char">&gt;</span> contributions --running-total</h3>
             <div class="contrib-periods mono" role="group" aria-label="Time period">
               <button type="button" data-days="0" aria-pressed="true">all</button>
               <button type="button" data-days="365" aria-pressed="false">1y</button>
@@ -172,8 +174,8 @@
         </div>
         <p class="section-lead gh-lead">Pulled straight from the GitHub API — my most recently active repositories.</p>
         <div class="repo-grid" id="gh-repos"></div>
-        <div class="gh-activity glass" id="gh-activity-wrap">
-          <h3 class="mono">&gt; recent_activity</h3>
+        <div class="gh-activity card" id="gh-activity-wrap">
+          <h3 class="mono"><span class="prompt-char">&gt;</span> recent_activity</h3>
           <ul id="gh-activity"></ul>
         </div>
       </div>
@@ -181,7 +183,7 @@
 
     <!-- ===== Skills ===== -->
     <section class="section" id="skills">
-      <h2 class="section-title reveal"><span class="mono section-num">05.</span> Skills</h2>
+      <h2 class="section-title">Skills</h2>
       <div class="skills-grid">
         <!-- Populated from js/data.js -->
       </div>
@@ -189,12 +191,12 @@
 
     <!-- ===== Education & Awards ===== -->
     <section class="section" id="education">
-      <h2 class="section-title reveal"><span class="mono section-num">06.</span> Education &amp; Awards</h2>
+      <h2 class="section-title">Education &amp; Awards</h2>
       <div class="edu-grid">
         <!-- Populated from js/data.js -->
       </div>
-      <div class="more-about glass reveal">
-        <h3 class="mono">&gt; a_little_more_about_me</h3>
+      <div class="more-about card">
+        <h3 class="mono"><span class="prompt-char">&gt;</span> a_little_more_about_me</h3>
         <p>Alongside my interests in computing and software development, some of my other interests and hobbies are:</p>
         <ul class="chips">
           <!-- Populated from js/data.js -->
@@ -204,8 +206,8 @@
 
     <!-- ===== Contact ===== -->
     <section class="section section-contact" id="contact">
-      <h2 class="section-title reveal"><span class="mono section-num">07.</span> Contact</h2>
-      <div class="contact-card glass reveal">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact">
         <!-- Populated from js/data.js -->
       </div>
     </section>
@@ -216,13 +218,13 @@
     <p class="mono">© <span id="year"></span> Tyler MacInnis · built from scratch with HTML, CSS &amp; JS · <a href="https://github.com/tyler-macinnis/tyler-macinnis.github.io" target="_blank" rel="noopener">view source</a></p>
   </footer>
 
-  <script src="js/data.js?v=4"></script>
-  <script src="js/render.js?v=4"></script>
-  <script src="js/github.js?v=4"></script>
-  <script src="js/contrib.js?v=4"></script>
-  <script src="js/particles.js?v=4"></script>
-  <script src="js/terminal.js?v=4"></script>
-  <script src="js/main.js?v=4"></script>
+  <script src="js/data.js?v=5"></script>
+  <script src="js/render.js?v=5"></script>
+  <script src="js/github.js?v=5"></script>
+  <script src="js/contrib.js?v=5"></script>
+  <script src="js/particles.js?v=5"></script>
+  <script src="js/terminal.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 
 </html>
