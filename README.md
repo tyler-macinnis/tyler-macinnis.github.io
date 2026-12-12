@@ -25,11 +25,14 @@ with vanilla HTML, CSS, and JavaScript. No frameworks, no build step, zero depen
 
 - **Interactive terminal** — a fake shell with command history, tab completion, and a few
   undocumented easter eggs (`help` to start, `sudo` at your own risk)
-- **Circuit-trace hero canvas** — particle network rendered with orthogonal PCB-style traces
+- **Circuit-trace hero canvas** — particle network rendered with orthogonal PCB-style traces,
+  with a pause button
 - **Live GitHub integration** — recently active repos and activity feed pulled from the GitHub
   API at page load (cached, with graceful offline fallback)
-- **Glassmorphism design system** — dark-first with a persistent light/dark toggle
-- **Fully responsive & accessible** — semantic HTML, reduced-motion support, keyboard friendly
+- **Flat, grid-based design** — dark-first, one terminal-green accent, Host Grotesk with
+  JetBrains Mono, and a persistent light/dark toggle
+- **Fully responsive & accessible** — semantic HTML, skip link, reduced-motion support,
+  keyboard friendly
 
 > [!TIP]
 > Open the [live site](https://tyler-macinnis.github.io/) and type `neofetch` in the terminal
@@ -40,14 +43,14 @@ with vanilla HTML, CSS, and JavaScript. No frameworks, no build step, zero depen
 | Layer | Choice |
 | --- | --- |
 | Markup | Hand-written HTML5 |
-| Styling | Plain CSS (custom properties, `backdrop-filter`, grid) |
+| Styling | Plain CSS (custom properties, 12-column grid) |
 | Behavior | Vanilla JS (Canvas 2D, IntersectionObserver) |
 | Hosting | GitHub Pages (static, `.nojekyll`) |
 
 ## Updating content
 
 All site content lives in one place: [js/data.js](js/data.js). Edit the `SITE_DATA` object
-(experience, projects, skills, about text, socials, terminal responses, typewriter phrases)
+(experience, projects, skills, about text, socials, terminal responses, hero tagline and typewriter phrases)
 and refresh — no HTML or CSS changes needed.
 
 ```js
@@ -80,7 +83,7 @@ Then open `http://localhost:8000`.
 index.html        page skeleton (sections are filled in from data)
 js/data.js        ✏️ ALL site content — edit this to update the site
 js/render.js      builds the sections from data.js
-js/main.js        typewriter, theme, nav, scroll reveal
+js/main.js        typewriter, theme, nav
 js/terminal.js    interactive resume shell (content from data.js)
 js/particles.js   hero canvas animation
 css/style.css     design tokens + all styling

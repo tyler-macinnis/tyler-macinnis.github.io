@@ -17,7 +17,11 @@ const SITE_DATA = {
     // GitHub username — used to pull live repos + activity onto the page.
     githubUsername: "tyler-macinnis",
 
-    // Phrases the hero typewriter cycles through.
+    // One plain line under the typewriter: says what you do even while it is mid-phrase.
+    tagline:
+        "Embedded software at Atlas Copco (BeaconMedaes) since 2023. On my own time I take software apart and build AI tools that run locally.",
+
+    // Phrases the hero typewriter shows: one round through them, then it rests on the first.
     typewriterPhrases: [
         "Embedded Software Engineer",
         "Reverse Engineering Enthusiast",
@@ -40,20 +44,22 @@ const SITE_DATA = {
         // Each string is one paragraph. Basic inline HTML like
         // <strong> is allowed here.
         paragraphs: [
-            `Hi, my name is Tyler MacInnis, and I am an Embedded Software Engineer at Atlas Copco (BeaconMedaes).
-       I aspire to use my computing skills to help make my corner of the world a better place.
-       I have a strong work ethic and passion for using my talents.`,
-            `These days my curiosity lives at the low level — taking software apart through
-       <strong>reverse engineering</strong> and exploring what's possible with
-       <strong>artificial intelligence</strong>. If it runs on bare metal or thinks for
-       itself, I want to understand how.`,
+            `I joined Atlas Copco (BeaconMedaes) as an intern in 2022, writing unit-test and
+       validation procedures for legacy and new embedded systems, and went full time in January
+       2023. Today I maintain our testing, documentation and release procedures, the automation
+       behind them, and our internal applications. In October 2026 I was named Employee of the Month.`,
+            `My first program was a Windows batch file, and I still keep the 80 worth keeping on
+       GitHub. These days my curiosity lives at the low level, in <strong>reverse engineering</strong>
+       and in <strong>AI</strong> that runs on my own machine, like Manual Assistant, which
+       answers questions from datasheets and cites the page. If it runs on bare metal or thinks
+       for itself, I want to understand how.`,
         ],
         // The "code style" fact list under the about text.
         facts: [
             { key: "role", value: '"Embedded Software Engineer"' },
             { key: "employer", value: '"Atlas Copco (BeaconMedaes)"' },
             { key: "interests", value: '["reverse engineering", "AI/ML", "firmware"]' },
-            { key: "education", value: '"B.S. Computer Science, Clemson"' },
+            { key: "education", value: '"B.S. Computer Science, Clemson, 2022"' },
         ],
     },
 

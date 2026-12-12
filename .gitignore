@@ -2,3 +2,6 @@
 
 # Github
 /.github/
+
+# taste skill's local build state, checker screenshots and Chrome profile
+/.taste-skill/

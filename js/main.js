@@ -1,51 +1,55 @@
-/* Main: typewriter, theme toggle, nav, scroll reveal */
+/* Main: typewriter, theme toggle, nav */
 (function () {
     "use strict";
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     /* ---------- Typewriter ---------- */
+    // Starts on the first phrase in full, types one round through the rest, then rests on
+    // the first again (moving text must stop). The hero's pause button holds it mid-word.
     const tw = document.getElementById("typewriter");
+    const hero = document.getElementById("hero");
     const PHRASES =
         typeof SITE_DATA !== "undefined" && SITE_DATA.typewriterPhrases.length
             ? SITE_DATA.typewriterPhrases
             : ["Embedded Software Engineer"];
 
     if (tw) {
-        let pi = 0;
-        let ci = 0;
-        let deleting = false;
+        const srText = document.getElementById("typewriter-text");
+        if (srText) srText.textContent = PHRASES.join(", "); // screen readers get every phrase, never half of one
+        tw.textContent = PHRASES[0];
 
-        (function tick() {
+        let pi = 0;
+        let ci = PHRASES[0].length;
+        let deleting = true;
+        const rest = () => tw.parentElement.classList.add("rest");
+
+        const tick = () => {
+            if (hero && hero.classList.contains("paused")) return setTimeout(tick, 250);
             const phrase = PHRASES[pi];
             if (!deleting) {
-                ci++;
-                tw.textContent = phrase.slice(0, ci);
-                if (ci === phrase.length) {
-                    deleting = true;
-                    setTimeout(tick, 1800);
-                    return;
-                }
-                setTimeout(tick, 55 + Math.random() * 50);
-            } else {
-                ci--;
-                tw.textContent = phrase.slice(0, ci);
-                if (ci === 0) {
-                    deleting = false;
-                    pi = (pi + 1) % PHRASES.length;
-                    setTimeout(tick, 350);
-                    return;
-                }
-                setTimeout(tick, 28);
+                tw.textContent = phrase.slice(0, ++ci);
+                if (ci < phrase.length) return setTimeout(tick, 55 + Math.random() * 50);
+                if (pi === 0) return rest(); // back on the first phrase: done
+                deleting = true;
+                return setTimeout(tick, 1800);
             }
-        })();
+            tw.textContent = phrase.slice(0, --ci);
+            if (ci > 0) return setTimeout(tick, 28);
+            deleting = false;
+            pi = (pi + 1) % PHRASES.length;
+            setTimeout(tick, 350);
+        };
+
+        if (PHRASES.length > 1) setTimeout(tick, 2500);
+        else rest();
     }
 
     /* ---------- Theme toggle ---------- */
     const root = document.documentElement;
     const themeBtn = document.getElementById("theme-toggle");
 
-    // localStorage throws when cookies are blocked; a crash here would leave .reveal sections invisible.
+    // localStorage throws when cookies are blocked; a crash here would stop the nav scripts below.
     let savedTheme = null;
     try {
         savedTheme = localStorage.getItem("theme");
@@ -89,78 +93,6 @@
                 navToggle.setAttribute("aria-expanded", "false");
             }
         });
-    }
-
-    /* ---------- Scroll reveal ---------- */
-    const revealEls = document.querySelectorAll(".reveal");
-    if (reduceMotion) {
-        revealEls.forEach((el) => el.classList.add("visible"));
-    } else {
-        const io = new IntersectionObserver(
-            (entries) => {
-                let i = 0; // stagger elements that enter together (e.g. a row of cards)
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.animationDelay = i++ * 70 + "ms";
-                        entry.target.classList.add("visible");
-                        io.unobserve(entry.target);
-                    }
-                });
-            },
-            { threshold: 0.12 }
-        );
-        revealEls.forEach((el) => io.observe(el));
-    }
-
-    /* ---------- Project carousel ---------- */
-    // Advances slowly while on screen; hover or focus pauses it, and any manual navigation stops it for good.
-    const carousel = document.querySelector(".project-carousel");
-    if (carousel) {
-        const track = carousel.querySelector(".project-track");
-        const slides = track.children;
-        const dotsEl = carousel.querySelector(".carousel-dots");
-        const dots = Array.from(slides, (s, i) => {
-            const d = document.createElement("button");
-            d.type = "button";
-            d.className = "carousel-dot";
-            d.setAttribute("aria-label", "Show project " + (i + 1) + ": " + s.querySelector("h3").textContent);
-            return dotsEl.appendChild(d);
-        });
-        const SECONDS_PER_SLIDE = 8;
-        let current = 0, auto = true, paused = false, inView = false, idle = 0;
-
-        const go = (i) => {
-            current = (i + slides.length) % slides.length;
-            track.scrollTo({
-                left: slides[current].offsetLeft - slides[0].offsetLeft,
-                behavior: reduceMotion ? "auto" : "smooth",
-            });
-        };
-        const syncDots = () => {
-            current = Math.round((track.scrollLeft / track.scrollWidth) * slides.length);
-            dots.forEach((d, i) => d.setAttribute("aria-current", String(i === current)));
-        };
-        const stop = () => { auto = false; };
-
-        track.addEventListener("scroll", syncDots, { passive: true });
-        syncDots();
-        dots.forEach((d, i) => d.addEventListener("click", () => { stop(); go(i); }));
-        carousel.querySelectorAll(".carousel-btn").forEach((b) =>
-            b.addEventListener("click", () => { stop(); go(current + Number(b.dataset.step)); })
-        );
-        track.addEventListener("pointerdown", stop); // swipe or drag
-        track.addEventListener("keydown", stop); // arrow-key scrolling
-        carousel.addEventListener("mouseenter", () => { paused = true; });
-        carousel.addEventListener("mouseleave", () => { paused = false; });
-        carousel.addEventListener("focusin", () => { paused = true; });
-        carousel.addEventListener("focusout", () => { paused = false; });
-        new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: 0.5 }).observe(carousel);
-
-        // Counting idle seconds gives a full interval after the user stops hovering or scrolls back to it.
-        setInterval(() => {
-            if (!auto || paused || !inView || document.hidden) idle = 0;
-            else if (++idle >= SECONDS_PER_SLIDE) { idle = 0; go(current + 1); }
-        }, 1000);
     }
 
     /* ---------- Active nav link ---------- */
