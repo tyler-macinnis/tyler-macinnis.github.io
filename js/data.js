@@ -223,8 +223,8 @@ const SITE_DATA = {
     /* ---------- Awards ---------- */
     awards: [
         "Employee of the Month, Atlas Copco (BeaconMedaes) — October 2026",
-        "Eagle Scout — October 2014",
         "Scottish Rite JROTC Medal for Scholastic Excellence and Americanism — May 2015",
+        "Eagle Scout — October 2014",
     ],
 
     /* ---------- Hobbies / "a little more about me" ---------- */
