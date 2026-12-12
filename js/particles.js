@@ -41,7 +41,7 @@
     }
 
     function resize() {
-        const rect = canvas.parentElement.getBoundingClientRect();
+        const rect = canvas.getBoundingClientRect();
         // Mobile browsers fire resize when the address bar slides; the hero (100svh) stays put.
         if (rect.width === width && rect.height === height) return;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -51,6 +51,7 @@
         canvas.height = height * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         seed();
+        if (rafId === null) draw(); // paused or off-screen: a still frame, not a blank canvas
     }
 
     function seed() {
@@ -65,6 +66,11 @@
     }
 
     function step() {
+        draw();
+        rafId = requestAnimationFrame(step);
+    }
+
+    function draw() {
         ctx.clearRect(0, 0, width, height);
         const [cr, cg, cb] = accentRgb();
 
@@ -76,7 +82,7 @@
 
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, 0.65)`;
+            ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, 0.8)`;
             ctx.fill();
         }
 
@@ -90,7 +96,7 @@
                 const dist = Math.hypot(dx, dy);
                 if (dist > LINK_DIST) continue;
 
-                const alpha = (1 - dist / LINK_DIST) * 0.22;
+                const alpha = (1 - dist / LINK_DIST) * 0.4;
                 ctx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${alpha})`;
                 ctx.lineWidth = 1;
                 ctx.beginPath();
@@ -100,8 +106,6 @@
                 ctx.stroke();
             }
         }
-
-        rafId = requestAnimationFrame(step);
     }
 
     function start() {
@@ -119,20 +123,31 @@
     resize();
     window.addEventListener("resize", resize);
 
-    // Pause when hero is off-screen
+    // Runs only while the hero is on screen, the tab is visible and the visitor hasn't paused it.
     const hero = document.getElementById("hero");
     let heroVisible = false;
+    let userPaused = false;
+    const sync = () => (heroVisible && !document.hidden && !userPaused ? start() : stop());
+
     new IntersectionObserver(
         (entries) =>
             entries.forEach((e) => {
                 heroVisible = e.isIntersecting;
-                heroVisible ? start() : stop();
+                sync();
             }),
         { threshold: 0 }
     ).observe(hero);
 
-    document.addEventListener("visibilitychange", () => {
-        if (document.hidden) stop();
-        else if (heroVisible) start();
-    });
+    document.addEventListener("visibilitychange", sync);
+
+    // Pause button (WCAG 2.2.2): stops the traces; the typewriter in main.js reads .paused too.
+    const pauseBtn = document.getElementById("hero-pause");
+    if (pauseBtn) {
+        pauseBtn.addEventListener("click", () => {
+            userPaused = !userPaused;
+            hero.classList.toggle("paused", userPaused);
+            pauseBtn.setAttribute("aria-label", userPaused ? "Play animation" : "Pause animation");
+            sync();
+        });
+    }
 })();

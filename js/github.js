@@ -85,7 +85,7 @@
             const color = LANG_COLORS[r.language] || "var(--accent)";
             repoGrid.appendChild(
                 el(`
-        <a class="repo-card glass" href="${esc(r.html_url)}" target="_blank" rel="noopener">
+        <a class="repo-card card" href="${esc(r.html_url)}" target="_blank" rel="noopener">
           <div class="repo-head">
             <span class="repo-name mono">${esc(r.name)}</span>
             <span class="repo-stars mono" title="Stars">★ ${r.stargazers_count}</span>
