@@ -1,7 +1,8 @@
 /* Live GitHub integration: pulls public repos + recent activity
    for SITE_DATA.githubUsername and renders them into #projects.
-   Results are cached in sessionStorage for 10 minutes to stay
-   well under the unauthenticated API rate limit. */
+   The last good result is kept in localStorage: it is drawn at once on
+   the next visit, refreshed at most every 10 minutes (to stay well under
+   the unauthenticated API rate limit), and still shown if GitHub fails. */
 (function () {
     "use strict";
 
@@ -55,21 +56,22 @@
     }
 
     async function fetchJSON(url) {
-        const key = "gh:" + url;
-        try {
-            const cached = JSON.parse(sessionStorage.getItem(key));
-            if (cached && Date.now() - cached.at < CACHE_TTL) return cached.data;
-        } catch (_) { /* ignore bad cache */ }
-
         const res = await fetch(url, {
             headers: { Accept: "application/vnd.github+json" },
         });
         if (!res.ok) throw new Error("GitHub API " + res.status);
-        const data = await res.json();
+        return res.json();
+    }
+
+    // Last good result, kept across visits: { at: ms, repos: [...], events: [...] }.
+    const CACHE_KEY = "gh-cache:v1";
+    function loadCache() {
         try {
-            sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), data }));
-        } catch (_) { /* storage full — fine */ }
-        return data;
+            const c = JSON.parse(localStorage.getItem(CACHE_KEY));
+            return c && Array.isArray(c.repos) && Array.isArray(c.events) ? c : null;
+        } catch (_) {
+            return null; // bad cache: treat as none
+        }
     }
 
     /* ---------- Repos ---------- */
@@ -212,21 +214,40 @@
 
     /* ---------- Boot ---------- */
 
-    if (statusEl) statusEl.textContent = "[ syncing... ]";
+    const setStatus = (text) => { if (statusEl) statusEl.textContent = text; };
+
+    function show(repos, events) {
+        const topRepos = renderRepos(repos);
+        // Expose for the terminal's `github` command.
+        window.__GH = { repos: topRepos, activity: renderActivity(events) };
+        return topRepos;
+    }
+
+    // Draw the last good result at once; only ask GitHub again once it is older than CACHE_TTL.
+    const cached = loadCache();
+    if (cached) show(cached.repos, cached.events);
+    if (cached && Date.now() - cached.at < CACHE_TTL) {
+        setStatus("[ live ]");
+        return;
+    }
+    setStatus("[ syncing... ]");
 
     Promise.all([
         fetchJSON(`https://api.github.com/users/${USER}/repos?sort=pushed&per_page=100`),
         fetchJSON(`https://api.github.com/users/${USER}/events/public?per_page=100`),
     ])
         .then(([repos, events]) => {
-            const topRepos = renderRepos(repos);
-            const activity = renderActivity(events);
-            // Expose for the terminal's `github` command.
-            window.__GH = { repos: topRepos, activity };
-            if (statusEl) statusEl.textContent = "[ live ]";
+            const topRepos = show(repos, events);
+            try {
+                // Only the shown repos are needed to redraw them; events stay raw for grouping.
+                localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), repos: topRepos, events }));
+            } catch (_) { /* storage full or blocked: still works, just no cache */ }
+            setStatus("[ live ]");
         })
         .catch(() => {
-            if (statusEl) statusEl.textContent = "[ offline ]";
+            // Keep showing the last good result if there is one.
+            if (cached) return setStatus(`[ cached · ${relTime(cached.at)} ]`);
+            setStatus("[ offline ]");
             repoGrid.innerHTML =
                 '<p class="gh-error mono">Could not reach the GitHub API right now — ' +
                 `find everything at <a href="https://github.com/${USER}" target="_blank" rel="noopener">github.com/${USER}</a>.</p>`;
