@@ -366,6 +366,22 @@
         if (!e.target.closest("button, a")) input.focus();
     });
 
+    /* ---------- full screen (a fixed overlay, not the Fullscreen API: iPhone Safari lacks it) ---------- */
+
+    const term = document.getElementById("term");
+    const maxBtn = document.getElementById("term-max");
+    const setFull = (on) => {
+        term.classList.toggle("full", on);
+        document.body.classList.toggle("term-open", on);
+        maxBtn.setAttribute("aria-label", on ? "Exit full screen" : "Full screen");
+        (on ? input : maxBtn).focus({ preventScroll: true });
+        scrollToBottom();
+    };
+    maxBtn.addEventListener("click", () => setFull(!term.classList.contains("full")));
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && term.classList.contains("full")) setFull(false);
+    });
+
     /* ---------- quick-command chips (tap to run; typing is a chore on phones) ---------- */
 
     const chips = document.getElementById("term-chips");

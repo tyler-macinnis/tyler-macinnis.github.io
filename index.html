@@ -120,10 +120,15 @@
       <p class="section-lead">Explore this resume the way it was meant to be explored. Type <code>help</code> to get started.</p>
       <div class="term card" id="term">
         <div class="term-titlebar">
-          <span class="term-dot red"></span>
-          <span class="term-dot yellow"></span>
-          <span class="term-dot green"></span>
           <span class="term-title mono">tyler@macinnis: ~/resume</span>
+          <button class="term-max" id="term-max" type="button" aria-label="Full screen">
+            <svg class="icon-expand" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+            </svg>
+            <svg class="icon-collapse" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
+            </svg>
+          </button>
         </div>
         <div class="term-screen" id="term-screen" tabindex="0" role="region" aria-label="Interactive terminal. Type help for commands.">
           <div id="term-output"></div>

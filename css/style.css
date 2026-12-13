@@ -564,32 +564,58 @@ html[data-theme="light"] .icon-sun {
     align-items: center;
     gap: 8px;
     padding: 12px 16px;
+    justify-content: space-between;
     background: var(--surface-2);
     border-bottom: 1px solid var(--line);
 }
 
-.term-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-}
-
-.term-dot.red {
-    background: #ff5f57;
-}
-
-.term-dot.yellow {
-    background: #febc2e;
-}
-
-.term-dot.green {
-    background: #28c840;
-}
-
 .term-title {
-    margin-left: 10px;
     font-size: 0.8125rem;
     color: var(--muted);
+}
+
+.term-max {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin: -6px -8px -6px 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.term-max:hover {
+    color: var(--heading);
+    background: var(--surface);
+}
+
+.term.full .icon-expand,
+.term:not(.full) .icon-collapse {
+    display: none;
+}
+
+/* Full screen: the card covers the viewport and the screen fills it. */
+.term.full {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: flex;
+    flex-direction: column;
+    border: 0;
+    border-radius: 0;
+}
+
+.term.full .term-screen {
+    flex: 1;
+    height: auto;
+}
+
+body.term-open {
+    overflow: hidden;
 }
 
 .term-screen {
@@ -1468,6 +1494,12 @@ html[data-theme="light"] #term-output .t-err {
 
     .hero-pause {
         width: 44px;
+    }
+
+    .term-max {
+        width: 44px;
+        height: 44px;
+        margin: -12px -14px -12px 0;
     }
 
     .project-link {
