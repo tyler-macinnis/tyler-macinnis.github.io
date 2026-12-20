@@ -124,10 +124,10 @@ const SITE_DATA = {
     projects: [
         {
             title: "Manual Assistant",
-            tags: "Python · Ollama · Streamlit · RAG",
+            tags: "Python · llama.cpp · FastAPI · RAG",
             icon: "chip",
             description:
-                "Ask questions about technical PDFs like datasheets, errata sheets, and manuals, and get answers only from those documents, with the document and page cited, or a plain \"I couldn't find that\" when they don't cover it. Hybrid keyword and embedding search feeds a local model through Ollama, so no document text leaves the machine, and every citation is checked against what was actually retrieved. Models were picked by a 43-question eval on STM32 test documents, split into tuning and held-out sets, with the held-out results reported as they are.",
+                "Ask questions about technical PDFs like datasheets, errata sheets, and manuals, and get answers only from those documents, with the document and page cited, or a plain \"I couldn't find that\" when they don't cover it. Hybrid keyword and embedding search feeds a local model served by llama.cpp, so no document text leaves the machine, and every citation is checked against what was actually retrieved. Models were picked by a 43-question eval on STM32 test documents, split into tuning and held-out sets, with the held-out results reported as they are. On Windows it installs without admin rights and updates itself from GitHub releases.",
             link: {
                 label: "tyler-macinnis/manual-assistant",
                 url: "https://github.com/tyler-macinnis/manual-assistant",
