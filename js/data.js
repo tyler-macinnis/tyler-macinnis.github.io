@@ -166,14 +166,6 @@ const SITE_DATA = {
                 url: "https://github.com/tyler-macinnis/windows-batch-toolkit",
             },
         },
-        {
-            title: "Good Driver Incentive Program",
-            tags: "AWS · Django",
-            icon: "truck", // available icons: truck, bot, chip, code, terminal
-            description:
-                "For my senior project, I was the leader for a group project creating a Truck Driver Rewards program using AWS and Django.",
-            link: null, // set to { label, url } to show a link
-        },
     ],
 
     /* ---------- Skills (each group becomes a card) ---------- */
