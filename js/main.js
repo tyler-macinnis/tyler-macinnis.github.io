@@ -5,8 +5,8 @@
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     /* ---------- Typewriter ---------- */
-    // Starts on the first phrase in full, types one round through the rest, then rests on
-    // the first again (moving text must stop). The hero's pause button holds it mid-word.
+    // Starts on the first phrase in full, then cycles through the phrases for as long as the
+    // page is open. The hero's pause button (WCAG 2.2.2) holds it mid-word.
     const tw = document.getElementById("typewriter");
     const hero = document.getElementById("hero");
     const PHRASES =
@@ -22,7 +22,6 @@
         let pi = 0;
         let ci = PHRASES[0].length;
         let deleting = true;
-        const rest = () => tw.parentElement.classList.add("rest");
 
         const tick = () => {
             if (hero && hero.classList.contains("paused")) return setTimeout(tick, 250);
@@ -30,7 +29,6 @@
             if (!deleting) {
                 tw.textContent = phrase.slice(0, ++ci);
                 if (ci < phrase.length) return setTimeout(tick, 55 + Math.random() * 50);
-                if (pi === 0) return rest(); // back on the first phrase: done
                 deleting = true;
                 return setTimeout(tick, 1800);
             }
@@ -42,7 +40,7 @@
         };
 
         if (PHRASES.length > 1) setTimeout(tick, 2500);
-        else rest();
+        else tw.parentElement.classList.add("rest");
     }
 
     /* ---------- Theme toggle ---------- */

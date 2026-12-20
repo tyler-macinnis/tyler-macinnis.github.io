@@ -386,7 +386,7 @@ html[data-theme="light"] .icon-sun {
     animation: blink 1.05s steps(1) infinite;
 }
 
-/* The typewriter rests after one round; a resting cursor stops blinking. */
+/* A single-phrase typewriter rests; a resting or paused cursor stops blinking. */
 .hero-sub.rest .cursor,
 .hero.paused .cursor {
     animation: none;

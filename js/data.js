@@ -21,7 +21,7 @@ const SITE_DATA = {
     tagline:
         "Embedded software at Atlas Copco (BeaconMedaes) since 2023. On my own time I take software apart and build AI tools that run locally.",
 
-    // Phrases the hero typewriter shows: one round through them, then it rests on the first.
+    // Phrases the hero typewriter cycles through, starting with the first.
     typewriterPhrases: [
         "Embedded Software Engineer",
         "Reverse Engineering Enthusiast",
