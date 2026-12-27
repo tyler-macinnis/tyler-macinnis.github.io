@@ -25,6 +25,9 @@ with vanilla HTML, CSS, and JavaScript. No frameworks, no build step, zero depen
 
 - **Interactive terminal** — a fake shell with command history, tab completion, and a few
   undocumented easter eggs (`help` to start, `sudo` at your own risk)
+- **Startup render** — the hero name is typeset character by character out of the page's own
+  source code, then resolves into the real heading, on load and on every return to the top
+  (skipped under reduced motion)
 - **Circuit-trace hero canvas** — particle network rendered with orthogonal PCB-style traces,
   with a pause button
 - **Live GitHub integration** — recently active repos and activity feed pulled from the GitHub

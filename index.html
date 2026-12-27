@@ -31,7 +31,19 @@
 
   <!-- Bump ?v= on every CSS/JS link when those files change: browsers cache them for
        10 minutes, and a new page with old scripts can leave sections blank. -->
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
+
+  <!-- Startup render: keeps the hero unseen until js/glyphs.js builds it. Skipped under
+       reduced motion, and undone after 6s if that script never ran. -->
+  <script>
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("intro");
+      setTimeout(function () {
+        var c = document.documentElement.classList;
+        if (!c.contains("intro-run")) c.remove("intro");
+      }, 6000);
+    }
+  </script>
 </head>
 
 <body>
@@ -223,13 +235,14 @@
     <p class="mono">© <span id="year"></span> Tyler MacInnis · built from scratch with HTML, CSS &amp; JS · <a href="https://github.com/tyler-macinnis/tyler-macinnis.github.io" target="_blank" rel="noopener">view source</a></p>
   </footer>
 
-  <script src="js/data.js?v=5"></script>
-  <script src="js/render.js?v=5"></script>
-  <script src="js/github.js?v=5"></script>
-  <script src="js/contrib.js?v=5"></script>
-  <script src="js/particles.js?v=5"></script>
-  <script src="js/terminal.js?v=5"></script>
-  <script src="js/main.js?v=5"></script>
+  <script src="js/data.js?v=6"></script>
+  <script src="js/render.js?v=6"></script>
+  <script src="js/github.js?v=6"></script>
+  <script src="js/contrib.js?v=6"></script>
+  <script src="js/particles.js?v=6"></script>
+  <script src="js/glyphs.js?v=6"></script>
+  <script src="js/terminal.js?v=6"></script>
+  <script src="js/main.js?v=6"></script>
 </body>
 
 </html>
