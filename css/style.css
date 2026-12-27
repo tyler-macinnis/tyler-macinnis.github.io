@@ -489,6 +489,62 @@ html[data-theme="light"] .icon-sun {
     }
 }
 
+/* ---------- Startup render (js/glyphs.js) ---------- */
+/* <html class="intro"> comes from the inline script in <head>, only when motion is allowed.
+   The hero waits unseen; the script builds the name on a canvas over it, then adds .in to
+   each piece as the build reaches it. The name loses .in again once it has scrolled out of
+   view, ready to be rebuilt on the way back. */
+html.intro .hero-content > * {
+    animation: none;
+    opacity: 0;
+}
+
+html.intro .hero-content > .in {
+    opacity: 1;
+    animation: rise 0.8s var(--ease) backwards;
+}
+
+/* The name must not move: the characters it is built from hand over in place. */
+html.intro .hero-content > .hero-name.in {
+    animation: none;
+    transition: opacity 0.5s ease;
+}
+
+/* Paper gets the name whatever the scroll position was. */
+@media print {
+    html.intro .hero-content > * {
+        opacity: 1;
+    }
+}
+
+.glyph-canvas,
+.glyph-hud {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Status readout: bottom left of the hero, clear of the pause button on the right. */
+.glyph-hud {
+    left: max(var(--gut), (100% - var(--wrap)) / 2);
+    bottom: 24px;
+    max-width: calc(100% - 2 * var(--gut) - 56px);
+    overflow: hidden;
+    font-size: 0.6875rem;
+    line-height: 1.6;
+    color: var(--muted);
+    white-space: pre;
+    transition: opacity 0.4s ease;
+}
+
+.glyph-hud.out {
+    opacity: 0;
+}
+
+.glyph-hud-status {
+    color: var(--accent);
+}
+
 /* ---------- Sections ---------- */
 .section {
     width: min(100% - 2 * var(--gut), var(--wrap));
@@ -1435,6 +1491,11 @@ html[data-theme="light"] #term-output .t-err {
 @media (max-width: 520px) {
     .hero {
         padding-bottom: 88px;
+    }
+
+    /* The startup readout keeps only its status and count beside the pause button. */
+    .glyph-hud-wide {
+        display: none;
     }
 
     .hero-cta {
