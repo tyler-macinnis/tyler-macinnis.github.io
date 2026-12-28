@@ -19,7 +19,7 @@ const SITE_DATA = {
 
     // One plain line under the typewriter: says what you do even while it is mid-phrase.
     tagline:
-        "Embedded software at Atlas Copco (BeaconMedaes) since 2023. On my own time I take software apart and build AI tools that run locally.",
+        "Embedded software at Atlas Copco (BeaconMedaes) since 2023. On my own time, I take software apart and build AI tools that run locally.",
 
     // Phrases the hero typewriter cycles through, starting with the first.
     typewriterPhrases: [
@@ -47,7 +47,7 @@ const SITE_DATA = {
             `I joined Atlas Copco (BeaconMedaes) as an intern in 2022, writing unit-test and
        validation procedures for legacy and new embedded systems, and went full time in January
        2023. Today I maintain our testing, documentation and release procedures, the automation
-       behind them, and our internal applications. In October 2026 I was named Employee of the Month.`,
+       behind them, and our internal applications. In October 2026, I was named Employee of the Month.`,
             `My first program was a Windows batch file, and I still keep the 80 worth keeping on
        GitHub. These days my curiosity lives at the low level, in <strong>reverse engineering</strong>
        and in <strong>AI</strong> that runs on my own machine, like Manual Assistant, which
@@ -127,7 +127,7 @@ const SITE_DATA = {
             tags: "Python · llama.cpp · FastAPI · RAG",
             icon: "chip",
             description:
-                "Ask questions about technical PDFs like datasheets, errata sheets, and manuals, and get answers only from those documents, with the document and page cited, or a plain \"I couldn't find that\" when they don't cover it. Hybrid keyword and embedding search feeds a local model served by llama.cpp, so no document text leaves the machine, and every citation is checked against what was actually retrieved. Models were picked by a 43-question eval on STM32 test documents, split into tuning and held-out sets, with the held-out results reported as they are. On Windows it installs without admin rights and updates itself from GitHub releases.",
+                "Ask questions about technical PDFs like datasheets, errata sheets, and manuals, and get answers only from those documents, with the document and page cited, or a plain \"I couldn't find that\" when they don't cover it. Hybrid keyword and embedding search feeds a local model served by llama.cpp, so no document text leaves the machine, and every citation is checked against what was actually retrieved. Models were picked by a 43-question eval on STM32 test documents, split into tuning and held-out sets, with the held-out results reported as they are. On Windows, it installs without admin rights and updates itself from GitHub releases.",
             link: {
                 label: "tyler-macinnis/manual-assistant",
                 url: "https://github.com/tyler-macinnis/manual-assistant",
