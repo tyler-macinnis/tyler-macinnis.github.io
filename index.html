@@ -31,7 +31,15 @@
 
   <!-- Bump ?v= on every CSS/JS link when those files change: browsers cache them for
        10 minutes, and a new page with old scripts can leave sections blank. -->
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
+
+  <!-- Saved theme: set before the first paint, so a light-theme visitor never sees dark first. -->
+  <script>
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (_) { /* storage blocked: keep the default */ }
+  </script>
 
   <!-- Startup render: keeps the hero unseen until js/glyphs.js builds it. Skipped under
        reduced motion, and undone after 6s if that script never ran. -->
@@ -177,8 +185,8 @@
           <div class="contrib-head">
             <h3 class="mono"><span class="prompt-char">&gt;</span> contributions --running-total</h3>
             <div class="contrib-periods mono" role="group" aria-label="Time period">
-              <button type="button" data-days="0" aria-pressed="true">all</button>
-              <button type="button" data-days="365" aria-pressed="false">1y</button>
+              <button type="button" data-days="0" aria-pressed="false">all</button>
+              <button type="button" data-days="365" aria-pressed="true">1y</button>
               <button type="button" data-days="90" aria-pressed="false">90d</button>
               <button type="button" data-days="30" aria-pressed="false">30d</button>
             </div>
@@ -235,14 +243,14 @@
     <p class="mono">© <span id="year"></span> Tyler MacInnis · built from scratch with HTML, CSS &amp; JS · <a href="https://github.com/tyler-macinnis/tyler-macinnis.github.io" target="_blank" rel="noopener">view source</a></p>
   </footer>
 
-  <script src="js/data.js?v=7"></script>
-  <script src="js/render.js?v=7"></script>
-  <script src="js/github.js?v=7"></script>
-  <script src="js/contrib.js?v=7"></script>
-  <script src="js/particles.js?v=7"></script>
-  <script src="js/glyphs.js?v=7"></script>
-  <script src="js/terminal.js?v=7"></script>
-  <script src="js/main.js?v=7"></script>
+  <script src="js/data.js?v=8"></script>
+  <script src="js/render.js?v=8"></script>
+  <script src="js/github.js?v=8"></script>
+  <script src="js/contrib.js?v=8"></script>
+  <script src="js/particles.js?v=8"></script>
+  <script src="js/glyphs.js?v=8"></script>
+  <script src="js/terminal.js?v=8"></script>
+  <script src="js/main.js?v=8"></script>
 </body>
 
 </html>

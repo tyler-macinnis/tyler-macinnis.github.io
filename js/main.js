@@ -47,15 +47,7 @@
     const root = document.documentElement;
     const themeBtn = document.getElementById("theme-toggle");
 
-    // localStorage throws when cookies are blocked; a crash here would stop the nav scripts below.
-    let savedTheme = null;
-    try {
-        savedTheme = localStorage.getItem("theme");
-    } catch (_) { /* storage blocked — use default */ }
-    if (savedTheme === "light" || savedTheme === "dark") {
-        root.dataset.theme = savedTheme;
-    }
-
+    // The saved theme is applied by the inline script in <head>, before the first paint.
     if (themeBtn) {
         themeBtn.addEventListener("click", () => {
             const next = root.dataset.theme === "dark" ? "light" : "dark";

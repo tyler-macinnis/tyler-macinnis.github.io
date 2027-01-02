@@ -76,9 +76,12 @@
 
     /* ---------- Repos ---------- */
 
+    // Not projects: the profile README and this site's own repository.
+    const SKIP = [USER, USER + ".github.io"].map((n) => n.toLowerCase());
+
     function renderRepos(repos) {
         const top = repos
-            .filter((r) => !r.fork && !r.archived)
+            .filter((r) => !r.fork && !r.archived && !SKIP.includes(r.name.toLowerCase()))
             .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
             .slice(0, MAX_REPOS);
 
@@ -90,7 +93,7 @@
         <a class="repo-card card" href="${esc(r.html_url)}" target="_blank" rel="noopener">
           <div class="repo-head">
             <span class="repo-name mono">${esc(r.name)}</span>
-            <span class="repo-stars mono" title="Stars">★ ${r.stargazers_count}</span>
+            ${r.stargazers_count ? `<span class="repo-stars mono" title="Stars">★ ${r.stargazers_count}</span>` : ""}
           </div>
           <p class="repo-desc">${esc(r.description || "No description yet.")}</p>
           <div class="repo-meta mono">
