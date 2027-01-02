@@ -9,6 +9,9 @@
     --font-sans: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
 
+    /* Scrollbars and other browser-drawn parts follow the theme. */
+    color-scheme: dark;
+
     --bg: #151b26;
     --surface: #1a212d;
     --surface-2: #222b39;
@@ -35,6 +38,7 @@
 html[data-theme="light"] {
     /* Muted slate rather than near-white: easier on the eyes, and the
        cards read as a soft lift instead of bright white panels. */
+    color-scheme: light;
     --bg: #d5dbe3;
     --surface: #e3e8ee;
     --surface-2: #dbe1e8;
@@ -180,6 +184,22 @@ img {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
+}
+
+/* Cards that are not links answer the pointer with their edge only: no lift, since
+   lifting says "click me" and only the repo cards are clickable as a whole. */
+.project-card,
+.edu-card,
+.more-about {
+    transition: border-color 0.2s ease;
+}
+
+.project-card:hover,
+.project-card:focus-within,
+.edu-card:hover,
+.edu-card:focus-within,
+.more-about:hover {
+    border-color: var(--muted);
 }
 
 /* ---------- Buttons ---------- */
